@@ -1,1 +1,1 @@
-require("config.lazy")
+-- 기본 Neovim으로 시작합니다. 필요한 설정만 여기에 추가하세요.
