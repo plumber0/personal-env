@@ -1,14 +1,33 @@
 # Neovim
 
-기본 Neovim에 파일 찾기 플러그인 CtrlP만 사용합니다. 플러그인 관리자는 없습니다.
+Telescope로 파일과 열린 버퍼를 찾고, ripgrep(`rg`)으로 프로젝트 파일의 내용을 검색합니다. 플러그인 관리자는 사용하지 않으며 Neovim 기본 패키지 기능으로 Telescope와 의존성(plenary.nvim)을 불러옵니다.
 
-- 설정 원본: `configs/.config/nvim/init.lua`
-- 설치: 이 저장소 루트에서 `./install_scripts/neovim.sh` (Neovim 및 CtrlP)
-- 적용: 이 저장소 루트에서 `./copy_configs.sh`
-- 실행: `nvim`
+## 설치와 실행
 
-CtrlP는 `~/.local/share/nvim/site/pack/plugins/start/ctrlp`에 설치됩니다. Neovim의 기본 패키지 기능이 자동으로 불러옵니다. `Ctrl-P` 또는 `:CtrlP`로 파일 이름을 찾고, `:CtrlPBuffer`로 열린 버퍼를 찾습니다. 프로젝트 전체 파일의 **내용** 검색 기능은 아닙니다.
+`dev-env` 디렉터리에서 실행합니다.
 
-불편한 점이 생기면 먼저 `:help`와 기본 기능을 확인하고, 필요한 설정만 `init.lua`에 추가합니다. 플러그인은 필요한 이유를 설명할 수 있을 때 추가합니다.
+```sh
+./install_scripts/neovim.sh
+./copy_configs.sh
+```
 
-`y`로 복사(yank)한 내용은 macOS 시스템 클립보드에도 들어갑니다 (`clipboard=unnamedplus`). 이 설정은 삭제(`d`, `x`) 등 기본 레지스터를 쓰는 작업에도 적용됩니다.
+프로젝트 디렉터리에서 `nvim`을 실행하면 해당 디렉터리를 기준으로 검색합니다. 설정 원본은 `configs/.config/nvim/init.lua`입니다.
+
+## 파일·버퍼·내용 검색
+
+일반 모드에서 사용합니다. 기본 leader 키는 `\`이며, 키를 차례로 누릅니다(예: `\fb`).
+
+| 키 | 기능 |
+| --- | --- |
+| `Ctrl-P` | 파일명 검색 |
+| `\fb` | 열린 버퍼 목록에서 선택하거나 파일명으로 좁혀 이동 |
+| `\fg` | 프로젝트 내용 검색 (대소문자 구분) |
+| `\fi` | 프로젝트 내용 검색 (대소문자 무시) |
+
+Telescope에서 결과를 선택하고 `Enter`를 누르면 해당 파일이나 줄로 이동합니다. 숨김 파일과 `.gitignore`로 제외된 파일은 기본적으로 검색되지 않습니다.
+
+버퍼는 열어 둔 파일입니다. `:e 파일명`으로 다른 파일을 열어도 이전 파일은 버퍼에 남습니다. `:ls`로 목록을 보거나 `\fb`로 선택해 돌아갈 수 있습니다. `:bnext` / `:bprev`로 순서대로 이동할 수도 있습니다.
+
+## 클립보드
+
+`y`로 복사한 내용은 macOS 시스템 클립보드에도 들어갑니다 (`clipboard=unnamedplus`). 삭제(`d`, `x`) 등 기본 레지스터를 쓰는 작업도 클립보드에 반영됩니다.
