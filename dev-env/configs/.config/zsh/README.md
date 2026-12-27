@@ -13,3 +13,7 @@ From `dev-env`, run `./copy_configs.sh` to copy it to `~/.config/zsh/prompt.zsh`
 # Markdown viewer
 
 Run `./run_install_scripts.sh glow` to install Glow. `markdown.zsh` provides `md README.md` (Glow's pager). Copy the configs with `./copy_configs.sh` and source `~/.config/zsh/markdown.zsh` from `~/.zshrc` to enable it.
+
+# Sleep control
+
+`sleep.zsh` provides `sleepoff` (stay awake even with the lid closed), `sleepon` (restore normal sleep), and `sleepstatus` (`1` = sleep disabled). Copy the configs with `./copy_configs.sh` and source `~/.config/zsh/sleep.zsh` from `~/.zshrc` to enable it.
